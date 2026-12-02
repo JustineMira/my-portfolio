@@ -1,317 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Listing | Justine Mira</title>
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.css" />
-
-  <style>
-    :root{
-      --blue:#3B82F6; --blue-light:#EFF6FF; --blue-mid:#BFDBFE;
-      --gray:#6B7280; --dark:#111827; --white:#FFFFFF;
-    }
-    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--dark);line-height:1.7;margin:0}
-    a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-    .wrap{max-width:960px;margin:0 auto;padding:4rem 2rem}
-    .title{font-size:2rem;font-weight:800;line-height:1.2;margin:0 0 0.75rem}
-    .subtitle{color:var(--gray);max-width:760px;margin:0 0 1.25rem}
-    .badge-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0 2rem}
-    .badge{background:var(--blue-light);border:1px solid var(--blue-mid);color:var(--blue);
-      padding:0.25rem 0.7rem;border-radius:999px;font-size:0.8rem;font-weight:700}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .card{background:var(--white);border:1px solid #E5E7EB;border-radius:12px;padding:1.25rem}
-    .card h3{margin:0 0 0.75rem;font-size:1rem}
-    .meta{display:grid;gap:0.35rem;color:var(--gray);font-size:0.92rem}
-    .meta b{color:var(--dark)}
-    .section{margin-top:2rem}
-    .section h2{font-size:1.25rem;margin:0 0 0.75rem}
-    .divider{width:48px;height:4px;background:var(--blue);border-radius:2px;margin:0 0 1.25rem}
-    ul{margin:0;padding-left:1.2rem}
-    .steps li{margin-bottom:0.35rem}
-    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem}
-    .shot{
-      border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;background:var(--blue-light);
-      min-height:160px;display:flex;align-items:center;justify-content:center;color:var(--blue);
-      font-weight:600;font-size:0.9rem
-    }
-    .btn-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:2.5rem}
-    .btn{display:inline-block;padding:0.75rem 1.25rem;border-radius:10px;font-weight:700}
-    .btn-primary{background:var(--blue);color:var(--white)}
-    .btn-outline{border:2px solid var(--blue);color:var(--blue);background:transparent}
-    .note{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:12px;padding:1rem;color:var(--gray);font-size:0.92rem}
-
-    @media(max-width:700px){ .grid-2{grid-template-columns:1fr} }
-    .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Women's Fashion Catalog | Justine Mira</title>
+<meta name="description" content="A 10-product women's fashion Shopify catalog with color and size variants, SKUs, collections, SEO and AI product imagery, built by Justine Mira.">
+<meta name="theme-color" content="#131416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#131416">
+<style>
+:root{
+  --bg:#131416; --paper:#1a1b1e; --ink:#ecedef; --muted:#9a9ca3; --line:#2b2c30;
+  --accent:#8fa2ff; --on-accent:#131416; --tint:#23253a; --dot:#3a3b40;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
 }
-
-.gallery-item .shot {
-  display: block;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,.06);
-  transition: all .3s ease;
-  text-decoration: none;
+:root[data-theme="light"]{
+  --bg:#f1f2f4; --paper:#fff; --ink:#131416; --muted:#5b5d65; --line:#d9dadf;
+  --accent:#2f4cff; --on-accent:#fff; --tint:#dde2ff; --dot:#c3c5cc; color-scheme:light;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:22px 22px;background-position:7px 20px;color:var(--ink);font:18px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1;letter-spacing:-.04em}
+p{margin:0 0 1.1rem;color:var(--muted)}
+ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+li{margin:.5rem 0}
+.wrap{width:min(1180px,calc(100% - 64px));margin:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--paper);padding:10px 14px;z-index:99;border-radius:8px}
+.skip:focus{top:12px}
+.label{display:block;font-weight:700;color:var(--accent);font-size:.9rem;margin-bottom:16px}
+section{padding-top:clamp(70px,10vw,130px)}
+h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;margin-bottom:28px}
 
-.gallery-item .shot:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.me{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar nav a,.bar nav button{text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--muted);background:none;border:0}
+.bar nav a:hover,.bar nav button:hover{color:var(--ink)}
+.bar nav .cta{background:var(--accent);color:var(--on-accent);font-weight:700}
+.bar nav .cta:hover{color:var(--on-accent)}
+
+/* hero */
+.hero{padding-top:clamp(40px,7vw,90px)}
+.back{display:inline-block;text-decoration:none;font-weight:700;color:var(--accent);margin-bottom:28px}
+.back:hover{text-decoration:underline;text-underline-offset:5px}
+.hero h1{font-size:clamp(2.8rem,8.5vw,7.5rem);font-weight:800;letter-spacing:-.055em;max-width:14ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.55;max-width:60ch;margin:30px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:30px 0 0;list-style:none}
+.tags li{margin:0;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:clamp(50px,8vw,90px);padding-top:32px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:-.05em}
+.facts span{color:var(--muted);font-size:.95rem}
+
+/* two-column sections */
+.split{display:grid;grid-template-columns:.8fr 1.6fr;gap:clamp(30px,6vw,100px);align-items:start}
+.split h2{margin:0}
+.split aside{position:sticky;top:100px}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:20px 0;margin:0;border-bottom:1px solid var(--line);color:var(--muted)}
+.steps li:first-child{border-top:1.5px solid var(--ink)}
+.steps li::before{content:counter(step);font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--accent)}
+.checks{padding:0;list-style:none}
+.checks li{margin:0;padding:18px 0 18px 36px;border-bottom:1px solid var(--line);position:relative}
+.checks li:first-child{border-top:1.5px solid var(--ink)}
+.checks li::before{content:"\2713";position:absolute;left:0;top:18px;color:var(--accent);font-weight:800}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,5vw,80px)}
+.tools div{padding:20px 0;border-bottom:1px solid var(--line)}
+.tools div:nth-child(-n+2){border-top:1.5px solid var(--ink)}
+.tools b{display:block;font-family:var(--display);font-size:1.3rem;letter-spacing:-.02em}
+.tools span{color:var(--muted);font-size:.98rem}
+
+/* spec sheet */
+.spec{margin:0;border-top:1.5px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:.45fr 1.55fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-weight:700;color:var(--ink)}
+.spec dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.spec dd.price{font-family:var(--display);font-size:1.8rem;color:var(--accent);font-weight:800;letter-spacing:-.03em}
+.spec ul{padding-left:1.1rem}
+.spec li{margin:.2rem 0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.shot{display:block;text-decoration:none}
+.shot-img{aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:var(--tint)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.04)}
+.shot span{display:flex;justify-content:space-between;gap:12px;padding:16px 4px 0;font-weight:700;font-size:1.05rem}
+.shot span::after{content:"\2197";color:var(--accent)}
+.note{margin-top:28px;font-size:.95rem}
+
+/* buttons + footer */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(70px,10vw,120px)}
+.btn{display:inline-flex;align-items:center;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+footer{padding:80px 0 40px;font-size:.9rem;color:var(--muted)}
+
+/* responsive */
+@media(max-width:900px){
+  .wrap{width:calc(100% - 40px)}
+  .split,.tools{grid-template-columns:1fr}
+  .split aside{position:static;margin-bottom:10px}
+  .tools div:nth-child(2){border-top:0}
+  .gallery{grid-template-columns:1fr}
+  .spec div{grid-template-columns:1fr;gap:4px}
+  .facts{grid-template-columns:1fr 1fr}
 }
-
-.gallery-item img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
+@media(max-width:600px){
+  .bar nav a:not(.cta){display:none}
+  body{font-size:17px}
 }
-
-.gallery-item span {
-  display: block;
-  padding: 1rem;
-  font-weight: 600;
-  color: #111827;
-}
-
-  </style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-  <main class="wrap">
-    <!-- HERO -->
-    <h1 class="title">Shopify Product Listing Sample (Women's Fashion)</h1>
-    <p class="subtitle">
-Managed fashion products with color and size variants, SKU structures, collections, and bulk product organization.
-    </p>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="badge-row">
-      <span class="badge">Shopify Admin</span>
-      <span class="badge">Product Upload</span>
-      <span class="badge">Variants + SKUs</span>
-      <span class="badge">Collections + Tags</span>
-      <span class="badge">SEO</span>
-      <span class="badge">QA Checklist</span>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="me" href="../index.html">Justine Mira</a>
+    <nav aria-label="Main">
+      <a href="../index.html#work">All work</a>
+      <a href="#setup">Product setup</a>
+      <a href="#gallery">Screenshots</a>
+      <button type="button" class="theme">Light</button>
+      <a class="cta" href="../index.html#contact">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <a class="back" href="../index.html#work">&larr; Back to selected work</a>
+    <span class="label">Personal project / Shopify</span>
+    <h1>Women's fashion catalog, <em>10 products.</em></h1>
+    <p class="lede">Managed fashion products with color and size variants, SKU structures, collections, and bulk product organization.</p>
+    <ul class="tags">
+      <li>Shopify Admin</li>
+      <li>Product upload</li>
+      <li>Variants and SKUs</li>
+      <li>Collections and tags</li>
+      <li>SEO</li>
+      <li>QA checklist</li>
+    </ul>
+    <div class="facts">
+      <div><b>10</b><span>women's fashion products</span></div>
+      <div><b>Dev store</b><span>practice environment</span></div>
+      <div><b>Full set</b><span>variants, SKUs, tags, SEO</span></div>
     </div>
+  </section>
 
-    <!-- QUICK DETAILS -->
-    <div class="grid-2">
-      <div class="card">
-        <h3>Quick Details</h3>
-        <div class="meta">
-          <div><b>Platform:</b> Shopify</div>
-          <div><b>Type:</b> Practice / Development Store</div>
-          <div><b>Scope:</b> 10 Women's Fashion Products </div>
-          <div><b>Includes:</b> Title, description, images, variants, tags/collections, SEO</div>
+  <!-- OBJECTIVE -->
+  <section class="split">
+    <aside><span class="label">Objective</span><h2>The goal.</h2></aside>
+    <div>
+      <p class="lede" style="margin-top:0">Create a clean, conversion-friendly Shopify product listing with accurate product data, consistent formatting, correct variants and SKUs, organized tags and collections, and completed SEO fields.</p>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <span class="label">Tools used</span>
+    <h2>What I used.</h2>
+    <div class="tools">
+      <div><b>Shopify Admin</b><span>Product setup</span></div>
+      <div><b>Google Sheets</b><span>Data prep and tracking</span></div>
+      <div><b>Canva</b><span>Image resize and clean-up</span></div>
+      <div><b>ChatGPT</b><span>SEO-friendly descriptions and tags</span></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="split">
+    <aside><span class="label">Process</span><h2>What I did.</h2></aside>
+    <ol class="steps">
+      <li>Prepared product details in a sheet (title, price, SKU, vendor, product type, tags).</li>
+      <li>Created the product in Shopify Admin and formatted the description (benefits and specs).</li>
+      <li>Set up variants and options (size and color) and assigned SKUs per variant.</li>
+      <li>Added collections and tags using a consistent naming system.</li>
+      <li>Uploaded images, arranged image order, and checked the display on the product page.</li>
+      <li>Filled SEO fields (meta title and meta description) and did a final QA pass.</li>
+    </ol>
+  </section>
+
+  <!-- SAMPLE PRODUCT SETUP -->
+  <section id="setup">
+    <span class="label">Sample product</span>
+    <h2>Product setup.</h2>
+    <dl class="spec">
+      <div><dt>Product</dt><dd>Tiered Surplice Midi Dress</dd></div>
+      <div><dt>Vendor</dt><dd>trendsi</dd></div>
+      <div><dt>Product type</dt><dd>Women's Midi Dress</dd></div>
+      <div><dt>Variants</dt><dd>Colors: Beige, Black, Sage Green. Sizes: S, M, L, XL</dd></div>
+      <div><dt>Sample SKU</dt><dd><ul><li>TSD-ERG</li></ul></dd></div>
+      <div><dt>Collections</dt><dd>New Arrivals, Midi Dresses, Summer Collection, Women's Fashion</dd></div>
+      <div><dt>Tags</dt><dd>tiered midi dress, surplice dress, wrap dress, smocked waist dress, beige dress, summer dress, elegant dress, women's fashion</dd></div>
+      <div><dt>SEO title</dt><dd>Women's Tiered Surplice Midi Dress | Elegant Smocked Waist Dress</dd></div>
+      <div><dt>SEO URL</dt><dd>womens-tiered-surplice-midi-dress</dd></div>
+      <div><dt>Meta description</dt><dd>Shop this elegant tiered surplice midi dress featuring a flattering wrap neckline, smocked waist, and flowing skirt. Perfect for brunches, garden parties, vacations, and special occasions.</dd></div>
+      <div><dt>Stock</dt><dd>42 units</dd></div>
+      <div><dt>Price</dt><dd class="price">$44.99</dd></div>
+    </dl>
+  </section>
+
+  <!-- SCREENSHOT GALLERY -->
+  <section id="gallery">
+    <span class="label">Screenshots</span>
+    <h2>Inside the store.</h2>
+    <div class="gallery">
+
+      <!-- Overview -->
+      <div class="gallery-item">
+        <a class="shot" data-fancybox="overview" href="../images/overview3.png" data-caption="Shopify products overview">
+          <div class="shot-img"><img src="../images/overviewbanner.png" alt="Shopify products overview" loading="lazy"></div>
+          <span>Shopify products (overview)</span>
+        </a>
+      </div>
+
+      <!-- Variants -->
+      <div class="gallery-item">
+        <a class="shot" data-fancybox="variants" href="../images/variant1.png" data-caption="Variants and SKUs">
+          <div class="shot-img"><img src="../images/variantsbanner.png" alt="Variants and SKUs" loading="lazy"></div>
+          <span>Variants and SKUs</span>
+        </a>
+        <div hidden>
+          <a data-fancybox="variants" href="../images/variant2.png"></a>
+          <a data-fancybox="variants" href="../images/variant3.png"></a>
+          <a data-fancybox="variants" href="../images/variant4.png"></a>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Tools Used</h3>
-        <div class="meta">
-          <div><b>Shopify Admin</b> (product setup)</div>
-          <div><b>Google Sheets</b> (data prep / tracking)</div>
-          <div><b>Canva</b> (image resize/clean-up)</div>
-          <div><b>ChatGPT</b> (SEO Friendly Descriptions & Tags)</div>
+      <!-- Collections and tags -->
+      <div class="gallery-item">
+        <a class="shot" data-fancybox="collections" href="../images/tagss1.png" data-caption="Collections and tags">
+          <div class="shot-img"><img src="../images/productorgbanner.png" alt="Collections and tags" loading="lazy"></div>
+          <span>Product organization (collections and tags)</span>
+        </a>
+        <div hidden>
+          <a data-fancybox="collections" href="../images/tagss2.png"></a>
+          <a data-fancybox="collections" href="../images/tagss3.png"></a>
+          <a data-fancybox="collections" href="../images/tagss4.png"></a>
         </div>
       </div>
-    </div>
 
-    <!-- OBJECTIVE -->
-    <section class="section">
-      <h2>Objective</h2>
-      <div class="divider"></div>
-      <p>
-        Create a clean, conversion-friendly Shopify product listing with accurate product data,
-        consistent formatting, correct variants/SKUs, organized tags/collections, and completed SEO fields.
-      </p>
-    </section>
+      <!-- AI image generation -->
+      <div class="gallery-item">
+        <a class="shot" data-fancybox="ai" href="../images/Product1-Front.png" data-caption="AI image generation">
+          <div class="shot-img"><img src="../images/bannerfashion.png" alt="AI image generation" loading="lazy"></div>
+          <span>AI image generation</span>
+        </a>
+        <div hidden>
+          <a data-fancybox="ai" href="../images/Product1-Back.png"></a>
+          <a data-fancybox="ai" href="../images/Product1-Side.png"></a>
+          <a data-fancybox="ai" href="../images/Product1-Floor (Front).png"></a>
+          <a data-fancybox="ai" href="../images/Product1-Floor (Back).png"></a>
+          <a data-fancybox="ai" href="../images/Product2-Front.png"></a>
+          <a data-fancybox="ai" href="../images/Product2-Back.png"></a>
+          <a data-fancybox="ai" href="../images/Product2-Side.png"></a>
+          <a data-fancybox="ai" href="../images/Product2-Floor (Front).png"></a>
+          <a data-fancybox="ai" href="../images/Product2-Floor (Back).png"></a>
+          <a data-fancybox="ai" href="../images/Product3-Front.png"></a>
+          <a data-fancybox="ai" href="../images/Product3-Back.png"></a>
+          <a data-fancybox="ai" href="../images/Product3-Side.png"></a>
+          <a data-fancybox="ai" href="../images/Product3-Floor (Front).png"></a>
+          <a data-fancybox="ai" href="../images/Product3-Floor (Back).png"></a>
+        </div>
+      </div>
 
-    <!-- WHAT I DID -->
-    <section class="section">
-      <h2>What I Did</h2>
-      <div class="divider"></div>
-      <ul class="steps">
-        <li>Prepared product details in a sheet (title, price, SKU, vendor, product type, tags).</li>
-        <li>Created the product in Shopify Admin and formatted the description (benefits + specs).</li>
-        <li>Set up variants/options (e.g., size/color) and assigned SKUs per variant.</li>
-        <li>Added collections and tags using a consistent naming system.</li>
-        <li>Uploaded images, arranged image order, and checked display on product page.</li>
-        <li>Filled SEO fields (meta title + meta description) and did a final QA pass.</li>
-      </ul>
-    </section>
-
-<section class="section">
-  <h2>Sample Product Setup</h2>
-  <div class="divider"></div>
-
-  <div class="card">
-    <div class="meta">
-      <div><b>Product:</b> Tiered Surplice Midi Dress</div>
-
-      <div><b>Vendor:</b> trendsi </div>
-
-      <div><b>Product Type:</b> Women's Midi Dress</div>
-
-      <div><b>Variants:</b> Colors: Beige, Black, Sage Green / Sizes: S, M, L, XL</div>
-
-      <div><b>Sample SKUs:</b></div>
-      <ul>
-        <li>TSD-ERG</li>
-      
-      </ul>
-
-      <div><b>Collections:</b> New Arrivals, Midi Dresses, Summer Collection, Women's Fashion</div>
-
-      <div><b>Tags:</b> tiered midi dress, surplice dress, wrap dress, smocked waist dress, beige dress, summer dress, elegant dress, women's fashion</div>
-
-      <div><b>SEO Title:</b> Women's Tiered Surplice Midi Dress | Elegant Smocked Waist Dress</div>
-
-      <div><b>SEO URL:</b> womens-tiered-surplice-midi-dress</div>
-
-      <div><b>Meta Description:</b> Shop this elegant tiered surplice midi dress featuring a flattering wrap neckline, smocked waist, and flowing skirt. Perfect for brunches, garden parties, vacations, and special occasions.</div>
-
-      <div><b>Stock Quantity:</b> 42 Units</div>
-
-      <div><b>Price:</b> $44.99</div>
+      <!-- Spreadsheet -->
+      <div class="gallery-item">
+        <a class="shot" data-fancybox="spreadsheet" href="../images/csv.png" data-caption="Spreadsheet management">
+          <div class="shot-img"><img src="../images/csvbanner.png" alt="Spreadsheet management" loading="lazy"></div>
+          <span>Spreadsheet management</span>
+        </a>
+        <div hidden>
+          <a data-fancybox="spreadsheet" href="../images/csv1.png"></a>
+          <a data-fancybox="spreadsheet" href="../images/spreadsheet3.png"></a>
+          <a data-fancybox="spreadsheet" href="../images/spreadsheet4.png"></a>
+        </div>
+      </div>
 
     </div>
+    <p class="note">Note: Screenshots are from a practice/development store. Select an image to browse the full set.</p>
+  </section>
+
+  <!-- QA CHECKLIST -->
+  <section class="split">
+    <aside><span class="label">Quality check</span><h2>QA checklist.</h2></aside>
+    <ul class="checks">
+      <li>All required fields completed (title, vendor, product type, price, status).</li>
+      <li>Variant options mapped correctly (no missing sizes or colors).</li>
+      <li>SKUs unique and consistent per variant.</li>
+      <li>Collections and tags follow naming rules (no duplicates).</li>
+      <li>Images ordered consistently and display properly on mobile.</li>
+      <li>SEO meta title and meta description filled and readable.</li>
+    </ul>
+  </section>
+
+  <div class="btns">
+    <a class="btn accent" href="../index.html#work">&larr; Back to portfolio</a>
+    <a class="btn" href="../index.html#contact">Contact</a>
   </div>
-</section>
+</main>
 
-   <section class="section">
-  <h2>Screenshot Gallery</h2>
-  <div class="divider"></div>
+<footer class="wrap">&copy; 2026 Justine Mira. Based in the Philippines, working remotely.</footer>
 
-  <div class="gallery">
-
-    <div class="gallery-item">
-  <a class="shot" data-fancybox="overview" href="../images/overview3.png">
-    <img src="../images/overviewbanner.png" alt="Shopify Products Overview">
-    <span>Shopify Products (Overview)</span>
-  </a>
-
-</div>
-
-  <!-- Box 2 -->
-<div class="gallery-item">
-  <a class="shot" data-fancybox="variants" href="../images/variant1.png">
-    <img src="../images/variantsbanner.png" alt="Variants + SKUs">
-    <span>Variants + SKUs</span>
-  </a>
-
-  <div hidden>
-    <a data-fancybox="variants" href="../images/variant2.png"></a>
-    <a data-fancybox="variants" href="../images/variant3.png"></a>
-    <a data-fancybox="variants" href="../images/variant4.png"></a>
-  </div>
-</div>
-
-<!-- Box 3 -->
-<div class="gallery-item">
-  <a class="shot" data-fancybox="collections" href="../images/tagss1.png">
-    <img src="../images/productorgbanner.png" alt="Collections + Tags">
-    <span>Product Organization (Collections & Tags)</span>
-  </a>
-
-  <div hidden>
-    <a data-fancybox="collections" href="../images/tagss2.png"></a>
-    <a data-fancybox="collections" href="../images/tagss3.png"></a>
-    <a data-fancybox="collections" href="../images/tagss4.png"></a>
-
-  </div>
-</div> 
-
-<!-- Box 4 -->
-<div class="gallery-item">
-  <a class="shot" data-fancybox="seo" href="../images/Product1-Front.png">
-    <img src="../images/bannerfashion.png" alt="AI Image Generation">
-    <span>AI Image Generation</span>
-  </a>
-
-  <div hidden>
-    <a data-fancybox="seo" href="../images/Product1-Back.png"></a>
-    <a data-fancybox="seo" href="../images/Product1-Side.png"></a>
-    <a data-fancybox="seo" href="../images/Product1-Floor (Front).png"></a>
-    <a data-fancybox="seo" href="../images/Product1-Floor (Back).png"></a>
-    <a data-fancybox="seo" href="../images/Product2-Front.png"></a>
-    <a data-fancybox="seo" href="../images/Product2-Back.png"></a>
-    <a data-fancybox="seo" href="../images/Product2-Side.png"></a>
-    <a data-fancybox="seo" href="../images/Product2-Floor (Front).png"></a>
-    <a data-fancybox="seo" href="../images/Product2-Floor (Back).png"></a>
-    <a data-fancybox="seo" href="../images/Product3-Front.png"></a>
-    <a data-fancybox="seo" href="../images/Product3-Back.png"></a>
-    <a data-fancybox="seo" href="../images/Product3-Side.png"></a>
-    <a data-fancybox="seo" href="../images/Product3-Floor (Front).png"></a>
-    <a data-fancybox="seo" href="../images/Product3-Floor (Back).png"></a>
-
-  </div>
-</div>
-
-
-<!-- Box 5 -->
-<div class="gallery-item">
-  <a class="shot" data-fancybox="spreadsheet" href="../images/csv.png">
-    <img src="../images/csvbanner.png" alt="Spreadsheet Management">
-    <span>Spreadsheet Management</span>
-  </a>
-
-  <div hidden>
-    <a data-fancybox="spreadsheet" href="../images/csv1.png"></a>
-    <a data-fancybox="spreadsheet" href="../images/spreadsheet3.png"></a>
-    <a data-fancybox="spreadsheet" href="../images/spreadsheet4.png"></a>
-  </div>
-</div>
-
-  </div>
-
-  <p class="note" style="margin-top:1rem">
-    Note: Screenshots are from a practice/development store.
-  </p>
-</section>
-
-
-    <!-- QA CHECKLIST -->
-    <section class="section">
-      <h2>QA Checklist (Accuracy)</h2>
-      <div class="divider"></div>
-      <ul class="steps">
-        <li>All required fields completed (title, vendor, product type, price, status).</li>
-        <li>Variant options mapped correctly (no missing sizes/colors).</li>
-        <li>SKUs unique and consistent per variant.</li>
-        <li>Collections/tags follow naming rules (no duplicates).</li>
-        <li>Images ordered consistently and display properly on mobile.</li>
-        <li>SEO meta title + meta description filled and readable.</li>
-      </ul>
-    </section>
-
-    <!-- BUTTONS -->
-    <div class="btn-row">
-      <a class="btn btn-primary" href="../index.html#portfolio">← Back to Portfolio</a>
-      <a class="btn btn-outline" href="../index.html#contact">Contact</a>
-    </div>
-  </main>
-
-  
-
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
 <script>
-  Fancybox.bind("[data-fancybox]", {
-    Thumbs: false,
-    Toolbar: {
-      display: {
-        left: [],
-        middle: [],
-        right: ["close"],
-      },
-    },
-  });
-</script>
+  if (window.Fancybox) {
+    Fancybox.bind("[data-fancybox]", {
+      Thumbs: false,
+      Toolbar: { display: { left: [], middle: [], right: ["close"] } }
+    });
+  }
 
+  /* theme: shares the saved choice with the main portfolio page */
+  (() => {
+    const root = document.documentElement, btn = document.querySelector(".theme"), key = "jm-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) {}
+    const setTheme = m => {
+      root.dataset.theme = m;
+      btn.textContent = m === "dark" ? "Light" : "Dark";
+      btn.setAttribute("aria-label", m === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    };
+    setTheme(saved === "light" ? "light" : "dark");
+    btn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(next);
+      try { localStorage.setItem(key, next); } catch (e) {}
+    });
+  })();
+</script>
 </body>
 </html>

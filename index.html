@@ -1,641 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Justine Mira | Shopify Product Lister | E-commerce Virtual Assistant | Data Entry Specialist</title>
-  <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.css"
-/>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --blue: #3B82F6;
-      --blue-light: #EFF6FF;
-      --blue-mid: #BFDBFE;
-      --gray: #6B7280;
-      --dark: #111827;
-      --white: #FFFFFF;
-    }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: var(--dark);
-      background: var(--white);
-      line-height: 1.7;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--blue-mid);
-      padding: 1rem 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--dark); }
-    nav ul { list-style: none; display: flex; gap: 2rem; }
-    nav ul a { color: var(--gray); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
-    nav ul a:hover { color: var(--blue); text-decoration: none; }
-
-    /* SECTIONS */
-    section { padding: 5rem 2rem; max-width: 960px; margin: 0 auto; }
-    h2.section-title {
-      font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;
-      color: var(--dark);
-    }
-    .section-divider {
-      width: 48px; height: 4px; background: var(--blue);
-      border-radius: 2px; margin-bottom: 2.5rem;
-    }
-
-    /* HERO */
-#hero {
-  background: linear-gradient(135deg, var(--blue-light) 0%, var(--white) 60%);
-  max-width: 100%;
-  padding: 7rem 2rem 5rem;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justine Mira | AI Product Imagery & E-commerce Specialist</title>
+<meta name="description" content="Justine Mira creates realistic AI product imagery for fashion, cosmetics and lifestyle brands, and manages Vinted and Shopify product listings.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Justine Mira | AI Product Imagery & E-commerce Specialist">
+<meta property="og:description" content="Realistic AI product images, marketplace listings and catalog management.">
+<meta property="og:image" content="images/Product1-Front.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#131416">
+<style>
+:root{
+  --bg:#131416; --paper:#1a1b1e; --ink:#ecedef; --muted:#9a9ca3; --line:#2b2c30;
+  --accent:#8fa2ff; --on-accent:#131416; --tint:#23253a; --dot:#3a3b40;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
 }
-
-#hero .inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
-  align-items: center;
+:root[data-theme="light"]{
+  --bg:#f1f2f4; --paper:#fff; --ink:#131416; --muted:#5b5d65; --line:#d9dadf;
+  --accent:#2f4cff; --on-accent:#fff; --tint:#dde2ff; --dot:#c3c5cc; color-scheme:light;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:22px 22px;background-position:7px 20px;color:var(--ink);font:18px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1;letter-spacing:-.04em}
+p{margin:0 0 1.1rem;color:var(--muted)}
+[hidden]{display:none!important}
+.wrap{width:min(1360px,calc(100% - 64px));margin:auto}
+section{padding:clamp(90px,13vw,170px) 0 0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--paper);padding:10px 14px;z-index:99;border-radius:8px}
+.skip:focus{top:12px}
+.label{display:block;font-weight:700;color:var(--accent);font-size:.9rem;margin-bottom:18px}
+h2.big{font-size:clamp(3rem,8vw,7rem);font-weight:800}
 
-.hero-tag {
-  display: inline-block;
-  background: var(--blue-mid);
-  color: var(--blue);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  margin-bottom: 1.25rem;
-  text-transform: uppercase;
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.bar nav a[aria-current="true"]{color:var(--ink)}
+.bar .me{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar nav a,.bar nav button{text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--muted);background:none;border:0}
+.bar nav a:hover,.bar nav button:hover{color:var(--ink)}
+.bar nav .cta{background:var(--accent);color:var(--on-accent);font-weight:700}
+.bar nav .cta:hover{color:var(--on-accent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(40px,8vw,100px)}
+.hero h1{font-size:clamp(3.4rem,11.5vw,11rem);font-weight:800;letter-spacing:-.055em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.hero-row p{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.55;margin:0}
+.stats{display:flex;gap:clamp(24px,4vw,64px);flex-wrap:wrap;margin-top:clamp(60px,9vw,120px);padding-top:32px;border-top:1px solid var(--line)}
+.stats div{min-width:0}
+.stats b{display:block;font-family:var(--display);font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:-.05em}
+.stats span{color:var(--muted);font-size:.95rem}
+
+/* ---------- studio ---------- */
+.studio-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.studio-head p{max-width:40ch;margin:0}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 18px;scrollbar-width:thin}
+.tab{flex:none;background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:10px 22px;font-weight:500;white-space:nowrap;transition:all .2s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);margin-top:20px;align-items:start}
+.stage-wrap{position:relative}
+.stage{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:92vh;border-radius:28px;overflow:hidden;background:var(--tint);padding:0;border:0;cursor:zoom-in}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage.missing::after{content:"Image not found. Check the file name and folder.";position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);font-size:1.3rem;display:grid;place-items:center;z-index:2}
+.arrow:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow.prev{left:16px}.arrow.next{right:16px}
+.info{position:sticky;top:100px}
+.info h3{font-size:clamp(2.2rem,4vw,3.6rem);font-weight:800;margin:6px 0 18px}
+.info p{font-size:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:6px 0 0;list-style:none}
+.tags li{margin:0;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;margin-top:34px}
+.thumb{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--tint);border:2px solid transparent;padding:0;transition:border-color .2s,transform .2s}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb:hover{transform:translateY(-3px)}
+.thumb[aria-current="true"]{border-color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;font-size:.95rem;color:var(--muted)}
+.meta button{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font-weight:700}
+
+/* ---------- work ---------- */
+.rows{margin-top:50px;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:1.2fr 1fr auto;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(34px,5vw,64px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s}
+.row:hover{padding-left:20px}
+.row small{display:block;color:var(--accent);font-weight:700;margin-bottom:10px;font-size:.9rem}
+.row h3{font-size:clamp(2rem,4.6vw,4rem);font-weight:800}
+.row p{margin:0;font-size:1.05rem}
+.go{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:1.4rem;transition:all .25s}
+.row:hover .go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* ---------- experience ---------- */
+.xp{display:grid;grid-template-columns:.8fr 1.6fr;gap:clamp(30px,6vw,110px);align-items:start}
+.xp aside{position:sticky;top:100px}
+.job{padding:0 0 clamp(44px,6vw,80px)}
+.job+.job{padding-top:clamp(44px,6vw,80px);border-top:1px solid var(--line)}
+.job .when{font-family:var(--display);font-weight:700;color:var(--accent);font-size:1.1rem;margin:0 0 10px}
+.job h3{font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:800;margin-bottom:8px}
+.job .org{margin-bottom:22px}
+.job ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+.job li{margin:.6rem 0}
+
+/* ---------- toolkit ---------- */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(30px,4vw,60px);margin-top:50px}
+.kit h3{font-size:1.4rem;margin-bottom:16px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.kit ul{list-style:none;padding:0;margin:0}
+.kit li{margin:.35rem 0;color:var(--muted)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px);margin-top:70px}
+.edu h3{font-size:1.4rem;margin-bottom:12px}
+
+/* ---------- contact ---------- */
+.contact{text-align:center}
+.contact h2{font-size:clamp(3rem,9vw,8rem);font-weight:800;max-width:13ch;margin:0 auto}
+.mail{display:inline-block;margin-top:40px;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4.4vw,3.4rem);color:var(--accent);text-decoration:underline;text-underline-offset:10px;overflow-wrap:anywhere}
+.contact .btns{justify-content:center}
+footer{padding:120px 0 40px;font-size:.9rem;color:var(--muted);text-align:center}
+
+/* ---------- lightbox ---------- */
+dialog{width:min(1000px,94vw);max-height:94dvh;border:0;padding:0;border-radius:20px;background:#12151b;color:#fff;overflow:auto}
+dialog::backdrop{background:#0a0c10e6}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+dialog img{width:100%;max-height:70dvh;object-fit:contain;touch-action:pan-y}
+dialog button,dialog a{background:#2a303b;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:.85rem;text-decoration:none}
+dialog button:disabled{opacity:.35;cursor:default}
+.lb-err{padding:40px;text-align:center;color:#fff}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .wrap{width:calc(100% - 40px)}
+  .hero-row,.spot,.xp,.edu{grid-template-columns:1fr}
+  .info,.xp aside{position:static}
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:1fr auto}
+  .row p{grid-column:1/-1;grid-row:2}
+  .go{width:52px;height:52px}
 }
-
-#hero h1 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-  color: var(--dark);
+@media(max-width:600px){
+  .bar nav a:not(.cta){display:none}
+  .kit{grid-template-columns:1fr}
+  body{font-size:17px}
 }
-
-#hero h1 span {
-  color: var(--blue);
-}
-
-#hero p {
-  font-size: 1.1rem;
-  color: var(--gray);
-  max-width: 620px;
-  margin-bottom: 2rem;
-}
-
-.hero-visual {
-  position: relative;
-  min-height: 360px;
-}
-
-.workflow-card {
-  background: white;
-  border: 1px solid #dbeafe;
-  border-radius: 18px;
-  padding: 1.25rem;
-  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.12);
-  position: absolute;
-}
-
-.main-card {
-  width: 300px;
-  right: 40px;
-  top: 60px;
-}
-
-.mini-card {
-  width: 210px;
-}
-
-.card-one {
-  left: 0;
-  top: 10px;
-}
-
-.card-two {
-  right: 0;
-  bottom: 35px;
-}
-
-.card-three {
-  left: 35px;
-  bottom: 0;
-}
-
-.workflow-card .icon {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.workflow-card h3 {
-  font-size: 1rem;
-  margin-bottom: 0.35rem;
-  color: var(--dark);
-}
-
-.workflow-card p {
-  font-size: 0.85rem !important;
-  margin: 0;
-  color: var(--gray);
-}
-
-.status {
-  display: inline-block;
-  margin-top: 0.8rem;
-  background: var(--blue-light);
-  color: var(--blue);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-@media (max-width: 800px) {
-  #hero .inner {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-visual {
-    min-height: 420px;
-  }
-
-  .main-card {
-    right: 10px;
-  }
-}
-
-    .btn-group { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn {
-      padding: 0.75rem 1.5rem; border-radius: 8px;
-      font-size: 0.95rem; font-weight: 600; cursor: pointer;
-      transition: all 0.2s; border: none; display: inline-block;
-    }
-    .btn-primary { background: var(--blue); color: var(--white); }
-    .btn-primary:hover { background: #2563EB; text-decoration: none; }
-    .btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
-    .btn-outline:hover { background: var(--blue-light); text-decoration: none; }
-
-    /* ABOUT */
-    #about p { color: var(--gray); margin-bottom: 1rem; font-size: 1rem; }
-    #about ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; margin: 1rem 0 1.5rem; }
-    #about ul li::before { content: "✦ "; color: var(--blue); }
-    #about ul li { color: var(--dark); font-size: 0.95rem; }
-
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-    .skill-card {
-      background: var(--blue-light); border: 1px solid var(--blue-mid);
-      border-radius: 12px; padding: 1.5rem;
-    }
-    .skill-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 1rem; }
-    .skill-card ul { list-style: none; }
-    .skill-card ul li { font-size: 0.9rem; color: var(--dark); padding: 0.25rem 0; border-bottom: 1px solid var(--blue-mid); }
-    .skill-card ul li:last-child { border-bottom: none; }
-
-    /* PORTFOLIO */
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-    .portfolio-card {
-      border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .portfolio-card:hover { box-shadow: 0 8px 24px rgba(59,130,246,0.15); transform: translateY(-2px); }
-    .portfolio-img {
-      width: 100%; height: 180px;
-      background: var(--blue-light);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--blue); font-size: 0.85rem; font-weight: 500;
-    }
-    .portfolio-body { padding: 1.25rem; }
-    .portfolio-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .portfolio-body p { font-size: 0.88rem; color: var(--gray); }
-    .portfolio-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-    margin-bottom: 1rem;
-
-}
-
-.portfolio-tags span {
-  background: #EFF6FF;
-  color: #3B82F6;
-  border: 1px solid #BFDBFE;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-
-    /* PROJECTS */
-    .project-item { border-left: 3px solid var(--blue); padding: 0 0 2rem 1.5rem; position: relative; }
-    .project-item:last-child { border-left-color: transparent; }
-    .project-item::before {
-      content: ''; position: absolute; left: -7px; top: 4px;
-      width: 12px; height: 12px; background: var(--blue); border-radius: 50%;
-    }
-    .project-item .year { font-size: 0.8rem; color: var(--blue); font-weight: 600; margin-bottom: 0.25rem; }
-    .project-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    .project-item ul { list-style: disc; padding-left: 1.25rem; }
-    .project-item ul li { font-size: 0.92rem; color: var(--gray); margin-bottom: 0.25rem; }
-
-    /* WHY HIRE ME */
-    #why { background: var(--blue-light); max-width: 100%; }
-    #why .inner { max-width: 960px; margin: 0 auto; padding: 5rem 2rem; }
-    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-    .why-item {
-      background: var(--white); border: 1px solid var(--blue-mid);
-      border-radius: 10px; padding: 1rem 1.25rem;
-      display: flex; align-items: center; gap: 0.6rem;
-      font-size: 0.92rem; font-weight: 600;
-    }
-    .why-item span.check { color: var(--blue); font-size: 1.1rem; }
-
-    /* CONTACT */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .contact-item {
-      background: var(--blue-light); border: 1px solid var(--blue-mid);
-      border-radius: 10px; padding: 1.25rem;
-      display: flex; align-items: flex-start; gap: 0.75rem;
-    }
-    .contact-icon { font-size: 1.4rem; }
-    .contact-item h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); font-weight: 700; margin-bottom: 0.25rem; }
-    .contact-item p { font-size: 0.9rem; color: var(--dark); }
-
-    /* FOOTER */
-    footer {
-      background: var(--dark); color: #9CA3AF;
-      text-align: center; padding: 2rem;
-      font-size: 0.88rem;
-    }
-    footer .quote { font-style: italic; color: var(--blue-mid); margin-bottom: 0.5rem; font-size: 0.95rem; }
-    footer .copy { font-size: 0.8rem; }
-
-    @media (max-width: 600px) {
-      nav ul { display: none; }
-      #hero h1 { font-size: 1.6rem; }
-    }
-
-    .portfolio-img {
-  height: 220px;
-  overflow: hidden;
-  border-radius: 16px 16px 0 0;
-  background: #f8fafc;
-}
-
-.portfolio-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .3s ease;
-}
-
-.portfolio-card:hover .portfolio-img img {
-  transform: scale(1.05);
-}
-
-
-.portfolio-btn {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8rem 1.2rem;
-  background: #3b82f6;
-  color: #fff;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  align-self: flex-start;
-}
-
-.portfolio-card:hover .portfolio-btn {
-  background: #2563eb;
-  transform: translateY(-2px);
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-}
-
-  </style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="logo">Justine Mira</div>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div id="hero">
-  <div class="inner">
-
-    <div class="hero-text">
-      <div class="hero-tag">Open to Work</div>
-
-      <h1>
-        Helping E-commerce Businesses<br>
-        <span>Organize, Upload, and Manage</span><br>
-        Products Efficiently
-      </h1>
-
-      <p>
-        I am Justine Mira, a dedicated e-commerce professional passionate about helping Shopify store owners streamline their product management processes. I assist with uploading products, organizing collections, managing variants, updating inventory, and creating clean product listings that are easy for customers to browse.
-      </p>
-
-      <div class="btn-group">
-        <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-
-      <div class="workflow-card mini-card card-one">
-        <div class="icon">📦</div>
-        <h3>Product Upload</h3>
-        <p>Titles, descriptions, images, prices, and product details.</p>
-      </div>
-
-      <div class="workflow-card main-card">
-        <div class="icon">🛒</div>
-        <h3>Shopify Product Setup</h3>
-        <p>Organized listings with variants, SKUs, tags, collections, and inventory.</p>
-        <span class="status">Published Successfully</span>
-      </div>
-
-      <div class="workflow-card mini-card card-two">
-        <div class="icon">🏷️</div>
-        <h3>Variants & SKUs</h3>
-        <p>Color, size, stock, and product organization.</p>
-      </div>
-
-      <div class="workflow-card mini-card card-three">
-        <div class="icon">🔍</div>
-        <h3>SEO Ready</h3>
-        <p>Clean titles, tags, and searchable product content.</p>
-      </div>
-
-    </div>
-
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="me" href="#top">Justine Mira</a>
+    <nav aria-label="Main">
+      <a href="#studio">Studio</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <button type="button" class="theme">Light</button>
+      <a class="cta" href="#contact">Hire me</a>
+    </nav>
   </div>
-</div>
+</header>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-  <div class="section-divider"></div>
-  <p>I am an Entry-Level Shopify Product Lister and E-commerce Virtual Assistant with hands-on experience using Shopify Admin through personal projects and development stores.</p>
-  <p>I specialize in:</p>
-  <ul>
-    <li>Product Upload and Management</li>
-    <li>Product Variants and SKUs</li>
-    <li>Data Entry and Quality Assurance</li>
-    <li>Product Categorization and Collections</li>
-    <li>Microsoft Excel and Google Sheets</li>
-    <li>Web Research</li>
-    <li>Administrative Support</li>
-    <li>SEO</li>
+<div class="wrap">
 
-  </ul>
-  <p>My background in software development and database management has strengthened my attention to detail, organization skills, and ability to quickly learn new systems and workflows.</p>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <h2 class="section-title">Skills</h2>
-  <div class="section-divider"></div>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <h3>🛒 E-commerce</h3>
-      <ul>
-        <li>Product Listing</li>
-        <li>Product Upload</li>
-        <li>Product Variants</li>
-        <li>Collections</li>
-        <li>Product Categorization</li>
-      </ul>
-    </div>
-    <div class="skill-card">
-      <h3>🧰 Productivity Tools</h3>
-      <ul>
-        <li>Microsoft Excel</li>
-        <li>Google Sheets</li>
-        <li>Canva</li>
-        <li>Google Drive</li>
-        <li>ChatGPT</li>
-      </ul>
-    </div>
-    <div class="skill-card">
-      <h3>💻 Technical Skills</h3>
-      <ul>
-        <li>SQL &amp; MySQL</li>
-        <li>PHP</li>
-        <li>HTML &amp; CSS</li>
-        <li>JavaScript</li>
-        <li>GitHub</li>
-        <li>VS Code</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <h2 class="section-title">Shopify Portfolio</h2>
-  <div class="section-divider"></div>
-
-  <div class="portfolio-grid">
-
-    <a href="portfolio/product-listing.html" class="portfolio-card">
-      <div class="portfolio-img">
-  <img src="images/banner.webp"
-       alt="Shopify Product Setup Case Study">
-</div>
-
-      <div class="portfolio-body">
-        <h3>Shopify Product Setup Case Study (Toys)</h3>
-
-        <p>
-          Complete Shopify product setup in a development store including
-          product listing, variants, collections, tags, metafields,
-          images, and SEO optimization.
-        </p>
-
-        <div class="portfolio-tags">
-          <span>Product Listing</span>
-          <span>Variants</span>
-          <span>Toys</span>
-          <span>Tags</span>
-          <span>Collections</span>
-          <span>Metafields</span>
-          <span>Inventory</span>
-          <span>SEO</span>
+  <main id="main">
+    <!-- INTRO -->
+    <section class="hero" id="top">
+      <h1>Products that look <em>shot on a real set</em></h1>
+      <div class="hero-row">
+        <p>I'm Justine, an AI product image specialist and e-commerce listing specialist. I create realistic fashion, cosmetics and lifestyle visuals, then list them with accurate titles, sizes and catalog data.</p>
+        <div>
+          <div class="btns" style="margin-top:0">
+            <a class="btn accent" href="#studio">See the studio</a>
+            <a class="btn" href="resume.pdf" download>Download CV</a>
+          </div>
         </div>
-      
-        <div class="portfolio-btn">
-  View Case Study →
+      </div>
+      <div class="stats">
+        <div><b>1,000+</b><span>Vinted listings</span></div>
+        <div><b>100s</b><span>AI fashion images</span></div>
+        <div><b>2+ yrs</b><span>web development</span></div>
+        <div><b>Remote</b><span>from the Philippines</span></div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section id="studio">
+      <div class="studio-head">
+        <div><span class="label">AI product studio</span><h2 class="big">Products, reimagined.</h2></div>
+        <p>Pick a product to see it from every angle. Select the large image to view it full size.</p>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Choose a product collection"></div>
+      <div class="spot" id="spot">
+        <div class="stage-wrap">
+          <button type="button" class="stage" id="stage" aria-label="View this image full size"><img id="stage-img" alt=""></button>
+          <button type="button" class="arrow prev" id="prev" aria-label="Previous image">&larr;</button>
+          <button type="button" class="arrow next" id="next" aria-label="Next image">&rarr;</button>
+        </div>
+        <div class="info">
+          <span class="label" id="s-kind"></span>
+          <h3 id="s-name"></h3>
+          <p id="s-desc"></p>
+          <ul class="tags" id="s-tags"></ul>
+          <div class="thumbs" id="thumbs" role="group" aria-label="Images in this collection"></div>
+          <div class="meta"><span id="s-count" aria-live="polite"></span><button type="button" id="s-full">View full size</button></div>
+        </div>
+      </div>
+      <noscript><p>Turn on JavaScript to browse the gallery.</p></noscript>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <span class="label">Selected work</span>
+      <h2 class="big">Things I've made.</h2>
+      <div class="rows">
+        <a class="row" href="portfolio/vinted-listings.html">
+          <div><small>Client work</small><h3>Vinted fashion listings</h3></div>
+          <p>1,000+ listings for a European fashion reseller, with hundreds of AI images, search-friendly copy and image quality checks.</p>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="row" href="portfolio/product-listing1.html">
+          <div><small>Personal project (Shopify)</small><h3>Women's fashion catalog</h3></div>
+          <p>Ten Shopify products with variants, SKUs, collections, imagery and SEO.</p>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="row" href="portfolio/product-listing.html">
+          <div><small>Personal project (Shopify)</small><h3>Toy product catalog</h3></div>
+          <p>Twenty Shopify products with collections, metafields, inventory and search-friendly content.</p>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="xp">
+        <aside>
+          <span class="label">Experience</span>
+          <h2 class="big" style="font-size:clamp(2.8rem,6vw,5rem)">My path so far.</h2>
+        </aside>
+        <div>
+          <article class="job">
+            <p class="when">Jul 2026 to present</p>
+            <h3>AI Fashion Image and Listing Specialist</h3>
+            <p class="org">European fashion reseller, freelance and remote</p>
+            <ul>
+              <li>Created and managed 1,000+ Vinted listings across clothing, footwear, handbags and accessories.</li>
+              <li>Generated hundreds of realistic images with Gemini: mirror selfies, flat lays, alternate angles and detail shots.</li>
+              <li>Used DOTB and AdsPower to support listing workflows across multiple Vinted accounts.</li>
+              <li>Wrote accurate, search-friendly titles and descriptions with the right categories, sizes and prices.</li>
+              <li>Checked AI images for correct colors, fabric, stitching, branding and proportions.</li>
+              <li>Tracked names, style numbers, SKUs, sizes, colors and fabrics in Excel and Google Sheets.</li>
+              <li>Met daily listing targets while working remotely.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <p class="when">Jan 2024 to May 2026</p>
+            <h3>Freelance Web Developer</h3>
+            <p class="org">Startup client, salon ERP and POS, freelance and remote</p>
+            <ul>
+              <li>Built POS, inventory, employee and service management modules.</li>
+              <li>Designed an admin dashboard with operational insights.</li>
+              <li>Automated daily, weekly, monthly and annual reports, cutting reporting time from hours to minutes.</li>
+              <li>Automated service tracking and report exports.</li>
+              <li>Maintained the system, shipped feature updates and improved performance.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <p class="when">Independent</p>
+            <h3>E-commerce listing practice</h3>
+            <p class="org">Shopify development store</p>
+            <ul>
+              <li>Practiced product setup, variants, pricing, inventory, collections and categories.</li>
+              <li>These catalog skills carry over to eBay and Amazon listings.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section id="toolkit">
+      <span class="label">Toolkit</span>
+      <h2 class="big">What I work with.</h2>
+      <div class="kit">
+        <div><h3>AI and creative</h3><ul><li>Gemini</li><li>ChatGPT</li><li>FASHN AI</li><li>SORV.IA</li><li>Canva</li><li>Image quality checks</li></ul></div>
+        <div><h3>E-commerce</h3><ul><li>Vinted</li><li>DOTB</li><li>AdsPower</li><li>Shopify Admin</li><li>Catalog management</li><li>SEO-friendly copy</li></ul></div>
+        <div><h3>Data</h3><ul><li>Microsoft Excel</li><li>Google Sheets</li><li>Google Drive</li><li>Reporting</li></ul></div>
+        <div><h3>Development</h3><ul><li>PHP</li><li>SQL and MySQL</li><li>HTML and CSS</li><li>JavaScript</li><li>GitHub</li></ul></div>
+      </div>
+      <div class="edu">
+        <div><h3>Education</h3><p>BS in Information Technology, AMA College Cavite (September 2024).</p></div>
+        <div><h3>Certifications</h3><p>Cisco CCNAv7: Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <span class="label">Let's work together</span>
+      <h2>Need product images or a tidy catalog?</h2>
+      <a class="mail" href="mailto:mirajustine17@gmail.com">mirajustine17@gmail.com</a>
+      <div class="btns">
+        <a class="btn solid" href="https://v2.onlinejobs.ph/jobseekers/info/4667085" target="_blank" rel="noopener">OnlineJobs.ph profile</a>
+        <a class="btn" href="resume.pdf" download>Download CV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Justine Mira. Based in the Philippines, working remotely.</footer>
 </div>
 
-      </div>
-    </a>
-
-   <a href="portfolio/product-listing1.html" class="portfolio-card">
-  <div class="portfolio-img">
-    <img src="images/banner1.jpg"
-         alt="Fashion Product Listing Case Study">
+<dialog id="lb" aria-label="Image viewer">
+  <div class="lb-bar"><strong id="lb-title">Image</strong><button type="button" id="lb-close">Close</button></div>
+  <img id="lb-img" alt="" hidden>
+  <p class="lb-err" id="lb-err" hidden>This image could not be loaded. Check the file name and folder.</p>
+  <div class="lb-bar">
+    <button type="button" id="lb-prev" aria-label="Previous image">Previous</button>
+    <span id="lb-count" aria-live="polite"></span>
+    <a id="lb-open" target="_blank" rel="noopener">Open original</a>
+    <button type="button" id="lb-next" aria-label="Next image">Next</button>
   </div>
+</dialog>
 
-  <div class="portfolio-body">
-    <h3>Fashion Product Listing & Variant Management</h3>
+<script>
+/* ============ EDIT YOUR COLLECTIONS HERE ============
+   images(folder, count, ext) builds folder/image1.ext ... imageN.ext */
+const images = (folder, count, ext = "jpg") =>
+  Array.from({ length: count }, (_, i) => `${folder}/image${i + 1}.${ext}`);
 
-    <p>
-      Complete Shopify product setup for a fashion store including apparel
-      variants by size and color, SKU creation, pricing,
-      collections, tags, and bulk product organization.
-    </p>
+const products = [
+  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 01", desc:"Clothing shown naturally, with accurate garment details and fabric texture.", tags:["Clothing","Fabric detail"], files: images("images/fashionclo", 5, "png") },
+  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 02", desc:"Realistic garment representation with consistent product appearance.", tags:["Clothing","Consistency"], files: images("images/fashionclo2", 5, "png") },
+  { category:"Fashion, editorial", name:"Fashion Editorial 01", desc:"Editorial fashion imagery exploring composition, styling and light.", tags:["Editorial","Styling"], files: images("images/fashionedi", 5, "webp") },
+  { category:"Fashion, lifestyle", name:"Handbag Lifestyle", desc:"Handbags with accurate material texture, construction, proportions and hardware.", tags:["Handbags","Product accuracy"], files: ["images/handbag/image1.png", "images/handbag/image2.jpeg", "images/handbag/image3.jpeg"] },
+  { category:"Cosmetics", name:"Cosmetics Product", desc:"Beauty product imagery focused on packaging accuracy, lighting and consistency.", tags:["Packaging accuracy","Studio lighting"], files: images("images/cosmetics", 5, "png") },
+  { category:"Lifestyle", name:"Lifestyle Product 01", desc:"Product styling in natural environments with realistic presentation.", tags:["Product styling","Natural light"], files: images("images/lifestyle", 5, "png") },
+  { category:"Lifestyle", name:"Lifestyle Product 02", desc:"Everyday scenes with natural composition and a consistent visual direction.", tags:["Creative direction","Everyday scenes"], files: images("images/lifestyle2", 5, "png") }
+];
 
-    <div class="portfolio-tags">
-      <span>Product Listing</span>
-      <span>Variants</span>
-      <span>Collections</span>
-      <span>Tags</span>
-      <span>SKU Management</span>
-      <span>Inventory</span>
-      <span>SEO</span>
-    </div>
+const $ = id => document.getElementById(id);
+function img(src, alt) {
+  const el = new Image();
+  el.alt = alt; el.decoding = "async"; el.loading = "lazy";
+  el.src = src;
+  return el;
+}
 
-    <div class="portfolio-btn">
-  View Case Study →
-</div>
+/* ---------- spotlight gallery ---------- */
+const stage = $("stage"), stageImg = $("stage-img"), thumbs = $("thumbs"), tabs = $("tabs");
+let cur = 0, pic = 0;
 
-  </div>
-</a>
+products.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tab"; b.textContent = p.name;
+  b.addEventListener("click", () => setCollection(i));
+  tabs.appendChild(b);
+});
 
+function setCollection(i) {
+  cur = i; pic = 0;
+  const p = products[i];
+  tabs.querySelectorAll(".tab").forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
+  $("s-kind").textContent = p.category;
+  $("s-name").textContent = p.name;
+  $("s-desc").textContent = p.desc;
+  $("s-tags").innerHTML = p.tags.map(t => `<li>${t}</li>`).join("");
+  thumbs.innerHTML = "";
+  p.files.forEach((src, k) => {
+    const t = document.createElement("button");
+    t.type = "button"; t.className = "thumb";
+    t.setAttribute("aria-label", `Show image ${k + 1} of ${p.files.length}`);
+    const im = img(src, ""); im.onerror = () => im.remove();
+    t.appendChild(im);
+    t.addEventListener("click", () => { pic = k; showPic(); });
+    thumbs.appendChild(t);
+  });
+  showPic();
+}
+function showPic() {
+  const p = products[cur];
+  stage.classList.remove("missing"); stageImg.hidden = false;
+  stageImg.alt = `${p.name}, image ${pic + 1}`;
+  stageImg.src = p.files[pic];
+  thumbs.querySelectorAll(".thumb").forEach((t, k) => k === pic ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+  $("s-count").textContent = `Image ${pic + 1} of ${p.files.length}`;
+  $("prev").disabled = pic === 0;
+  $("next").disabled = pic === p.files.length - 1;
+}
+stageImg.addEventListener("error", () => { stageImg.hidden = true; stage.classList.add("missing"); });
+function move(d) { const n = pic + d; if (n >= 0 && n < products[cur].files.length) { pic = n; showPic(); } }
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("spot").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+});
+stage.addEventListener("click", () => openLightbox(stage));
+$("s-full").addEventListener("click", e => openLightbox(e.currentTarget));
 
+/* ---------- lightbox ---------- */
+const lb = $("lb"), lbImg = $("lb-img"), lbErr = $("lb-err");
+let set = [], idx = 0, opener = null;
+function show() {
+  const item = set[idx];
+  lbErr.hidden = true; lbImg.hidden = false;
+  lbImg.alt = item.title; lbImg.src = item.src;
+  $("lb-title").textContent = item.title;
+  $("lb-open").href = item.src;
+  $("lb-count").textContent = `${idx + 1} / ${set.length}`;
+  $("lb-prev").disabled = idx === 0;
+  $("lb-next").disabled = idx === set.length - 1;
+}
+function openLightbox(trigger) {
+  const p = products[cur];
+  set = p.files.map((src, i) => ({ src, title: `${p.name}, image ${i + 1}` }));
+  idx = pic; opener = trigger; show();
+  if (!lb.open) lb.showModal();
+}
+function step(d) { const n = idx + d; if (n >= 0 && n < set.length) { idx = n; show(); } }
+lbImg.addEventListener("error", () => { lbImg.hidden = true; lbErr.hidden = false; });
+$("lb-close").onclick = () => lb.close();
+$("lb-prev").onclick = () => step(-1);
+$("lb-next").onclick = () => step(1);
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+});
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("close", () => { pic = idx; showPic(); if (opener) opener.focus(); });
+let sx = 0, sy = 0;
+lbImg.addEventListener("touchstart", e => { sx = e.changedTouches[0].screenX; sy = e.changedTouches[0].screenY; }, { passive: true });
+lbImg.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].screenX - sx, dy = e.changedTouches[0].screenY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+}, { passive: true });
 
-  </div>
-</section>
+setCollection(0);
 
+/* ---------- highlight the current section in the nav ---------- */
+const navLinks = [...document.querySelectorAll(".bar nav a[href^='#']")];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) navLinks.forEach(a => a.setAttribute("aria-current", String(a.hash === "#" + en.target.id)));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section[id]").forEach(sec => io.observe(sec));
 
-
-<!-- PROJECTS -->
-<section id="projects">
-  <h2 class="section-title">Projects</h2>
-  <div class="section-divider"></div>
-  <div class="project-item">
-    <div class="year">Present</div>
-    <h3>Personal Shopify Development Store</h3>
-    <ul>
-      <li>Created and managed products in Shopify Admin.</li>
-      <li>Uploaded product images and descriptions.</li>
-      <li>Created variants and SKUs.</li>
-      <li>Organized products into collections.</li>
-      <li>Practiced inventory management.</li>
-      <li>Configured product metafields and categories.</li>
-      <li>Learned Shopify product workflows and store management.</li>
-    </ul>
-  </div>
-  <div class="project-item">
-    <div class="year">Jan 2024 – May 2026</div>
-    <h3>Freelance Web Developer</h3>
-    <ul>
-      <li>Developed ERP and POS systems.</li>
-      <li>Built reporting systems.</li>
-      <li>Automated workflows and data management.</li>
-      <li>Improved operational efficiency.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- WHY HIRE ME -->
-<div id="why">
-  <div class="inner">
-    <h2 class="section-title">Why Hire Me</h2>
-    <div class="section-divider"></div>
-    <div class="why-grid">
-      <div class="why-item"><span class="check">✔</span> Detail-Oriented</div>
-      <div class="why-item"><span class="check">✔</span> Fast Learner</div>
-      <div class="why-item"><span class="check">✔</span> Highly Organized</div>
-      <div class="why-item"><span class="check">✔</span> Tech-Savvy</div>
-      <div class="why-item"><span class="check">✔</span> Strong Data Accuracy</div>
-      <div class="why-item"><span class="check">✔</span> Excellent Communication Skills</div>
-      <div class="why-item"><span class="check">✔</span> Quick Adaptation to New Systems</div>
-      <div class="why-item"><span class="check">✔</span> Committed to High-Quality Work</div>
-    </div>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">Contact</h2>
-  <div class="section-divider"></div>
-  <div class="contact-grid">
-    <div class="contact-item">
-      <div class="contact-icon">✉️</div>
-      <div>
-        <h4>Email</h4>
-        <p><a href="mailto:mirajustine17@gmail.com">mirajustine17@gmail.com</a></p>
-      </div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-icon">📍</div>
-      <div>
-        <h4>Location</h4>
-        <p>Philippines</p>
-      </div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-icon">💼</div>
-      <div>
-        <h4>OnlineJobs.ph</h4>
-        <p><a href="https://v2.onlinejobs.ph/jobseekers/info/4667085">Profile Link</a></p>
-      </div>
-    </div>
-    
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p class="quote">"Helping businesses save time and stay organized through accurate product management and data entry."</p>
-  <p class="copy">&copy; 2026 Justine Mira. All rights reserved.</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-
-
+/* ---------- theme (dark by default, remembers choice) ---------- */
+(() => {
+  const root = document.documentElement, btn = document.querySelector(".theme"), key = "jm-theme";
+  let saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  const setTheme = m => { root.dataset.theme = m; btn.textContent = m === "dark" ? "Light" : "Dark"; btn.setAttribute("aria-label", m === "dark" ? "Switch to light mode" : "Switch to dark mode"); };
+  setTheme(saved === "light" ? "light" : "dark");
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
