@@ -14,11 +14,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-<meta name="theme-color" content="#131416">
 <style>
 :root{
   --bg:#131416; --paper:#1a1b1e; --ink:#ecedef; --muted:#9a9ca3; --line:#2b2c30;
@@ -125,6 +120,13 @@ h2.big{font-size:clamp(3rem,8vw,7rem);font-weight:800}
 .job ul{margin:0;padding-left:1.2rem;color:var(--muted)}
 .job li{margin:.6rem 0}
 
+/* client review */
+.review{margin:30px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.review .pull{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px}
+.review img{width:100%;max-width:560px;height:auto;border-radius:16px;border:1px solid var(--line);display:block;transition:transform .3s}
+.review a:hover img{transform:scale(1.01)}
+.review figcaption{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.review figcaption a{color:var(--accent)}
 /* ---------- toolkit ---------- */
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(30px,4vw,60px);margin-top:50px}
 .kit h3{font-size:1.4rem;margin-bottom:16px;padding-top:18px;border-top:1.5px solid var(--ink)}
@@ -189,13 +191,13 @@ dialog button:disabled{opacity:.35;cursor:default}
   <main id="main">
     <!-- INTRO -->
     <section class="hero" id="top">
-      <h1>Products that look <em>shot on a real set</em></h1>
+      <h1>Products that look <em>shot on a real set.</em></h1>
       <div class="hero-row">
         <p>I'm Justine, an AI product image specialist and e-commerce listing specialist. I create realistic fashion, cosmetics and lifestyle visuals, then list them with accurate titles, sizes and catalog data.</p>
         <div>
           <div class="btns" style="margin-top:0">
             <a class="btn accent" href="#studio">See the studio</a>
-            <a class="btn" href="JustineMira_CV.pdf" download>Download CV</a>
+            <a class="btn" href="resume.pdf" download>Download CV</a>
           </div>
         </div>
       </div>
@@ -237,18 +239,18 @@ dialog button:disabled{opacity:.35;cursor:default}
       <span class="label">Selected work</span>
       <h2 class="big">Things I've made.</h2>
       <div class="rows">
-        <a class="row" href="portfolio/vinted-listings.html">
+        <a class="row" href="#experience">
           <div><small>Client work</small><h3>Vinted fashion listings</h3></div>
           <p>1,000+ listings for a European fashion reseller, with hundreds of AI images, search-friendly copy and image quality checks.</p>
-          <span class="go" aria-hidden="true">&rarr;</span>
+          <span class="go" aria-hidden="true">&darr;</span>
         </a>
         <a class="row" href="portfolio/product-listing1.html">
-          <div><small>Personal project (Shopify)</small><h3>Women's fashion catalog</h3></div>
+          <div><small>Personal project</small><h3>Women's fashion catalog</h3></div>
           <p>Ten Shopify products with variants, SKUs, collections, imagery and SEO.</p>
           <span class="go" aria-hidden="true">&rarr;</span>
         </a>
         <a class="row" href="portfolio/product-listing.html">
-          <div><small>Personal project (Shopify)</small><h3>Toy product catalog</h3></div>
+          <div><small>Personal project</small><h3>Toy product catalog</h3></div>
           <p>Twenty Shopify products with collections, metafields, inventory and search-friendly content.</p>
           <span class="go" aria-hidden="true">&rarr;</span>
         </a>
@@ -276,6 +278,14 @@ dialog button:disabled{opacity:.35;cursor:default}
               <li>Tracked names, style numbers, SKUs, sizes, colors and fabrics in Excel and Google Sheets.</li>
               <li>Met daily listing targets while working remotely.</li>
             </ul>
+          
+            <figure class="review">
+              <p class="pull">&ldquo;Reliable, consistent communication, deadlines always met.&rdquo;</p>
+              <a href="images/reviews/onlinejobs-review.png" target="_blank" rel="noopener">
+                <img src="images/reviews/onlinejobs-review.png" alt="OnlineJobs.ph employer review from Tom A., dated November 5, 2026, praising reliable communication, deadlines and initiative" loading="lazy">
+              </a>
+              <figcaption>Employer review on <a href="https://v2.onlinejobs.ph/jobseekers/info/4667085" target="_blank" rel="noopener">OnlineJobs.ph</a> &middot; View full size</figcaption>
+            </figure>
           </article>
           <article class="job">
             <p class="when">Jan 2024 to May 2026</p>
@@ -325,7 +335,7 @@ dialog button:disabled{opacity:.35;cursor:default}
       <a class="mail" href="mailto:mirajustine17@gmail.com">mirajustine17@gmail.com</a>
       <div class="btns">
         <a class="btn solid" href="https://v2.onlinejobs.ph/jobseekers/info/4667085" target="_blank" rel="noopener">OnlineJobs.ph profile</a>
-            <a class="btn" href="JustineMira_CV.pdf" download>Download CV</a>
+        <a class="btn" href="resume.pdf" download>Download CV</a>
       </div>
     </section>
   </main>
@@ -352,13 +362,13 @@ const images = (folder, count, ext = "jpg") =>
   Array.from({ length: count }, (_, i) => `${folder}/image${i + 1}.${ext}`);
 
 const products = [
-  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 01", desc:"Clothing shown naturally, with accurate garment details and fabric texture.", tags:["Clothing","Fabric detail"], files: images("images/fashionclo", 5, "png") },
-  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 02", desc:"Realistic garment representation with consistent product appearance.", tags:["Clothing","Consistency"], files: images("images/fashionclo2", 5, "png") },
-  { category:"Fashion, editorial", name:"Fashion Editorial 01", desc:"Editorial fashion imagery exploring composition, styling and light.", tags:["Editorial","Styling"], files: images("images/fashionedi", 5, "webp") },
-  { category:"Fashion, lifestyle", name:"Handbag Lifestyle", desc:"Handbags with accurate material texture, construction, proportions and hardware.", tags:["Handbags","Product accuracy"], files: ["images/handbag/image1.png", "images/handbag/image2.jpeg", "images/handbag/image3.jpeg"] },
-  { category:"Cosmetics", name:"Cosmetics Product", desc:"Beauty product imagery focused on packaging accuracy, lighting and consistency.", tags:["Packaging accuracy","Studio lighting"], files: images("images/cosmetics", 5, "png") },
-  { category:"Lifestyle", name:"Lifestyle Product 01", desc:"Product styling in natural environments with realistic presentation.", tags:["Product styling","Natural light"], files: images("images/lifestyle", 5, "png") },
-  { category:"Lifestyle", name:"Lifestyle Product 02", desc:"Everyday scenes with natural composition and a consistent visual direction.", tags:["Creative direction","Everyday scenes"], files: images("images/lifestyle2", 5, "png") }
+  { category:"Cosmetics", name:"Cosmetics Product 01", desc:"Beauty product imagery focused on packaging accuracy, lighting and consistency.", tags:["Packaging accuracy","Studio lighting"], files: images("images/studio/cosmetics/product-01", 5) },
+  { category:"Lifestyle", name:"Lifestyle Product 01", desc:"Product styling in natural environments with realistic presentation.", tags:["Product styling","Natural light"], files: images("images/studio/lifestyle/product-01", 5) },
+  { category:"Lifestyle", name:"Lifestyle Product 02", desc:"Everyday scenes with natural composition and a consistent visual direction.", tags:["Creative direction","Everyday scenes"], files: images("images/studio/lifestyle/product-02", 5) },
+  { category:"Fashion, editorial", name:"Fashion Editorial 01", desc:"Editorial fashion imagery exploring composition, styling and light.", tags:["Editorial","Styling"], files: images("images/studio/fashion/editorial/product-01", 5) },
+  { category:"Fashion, lifestyle", name:"Handbag Lifestyle", desc:"Handbags with accurate material texture, construction, proportions and hardware.", tags:["Handbags","Product accuracy"], files: images("images/studio/fashion/lifestyle/bag-01", 3) },
+  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 01", desc:"Clothing shown naturally, with accurate garment details and fabric texture.", tags:["Clothing","Fabric detail"], files: images("images/studio/fashion/lifestyle/clothing-01", 5) },
+  { category:"Fashion, lifestyle", name:"Clothing Lifestyle 02", desc:"Realistic garment representation with consistent product appearance.", tags:["Clothing","Consistency"], files: images("images/studio/fashion/lifestyle/clothing-02", 5) }
 ];
 
 const $ = id => document.getElementById(id);
